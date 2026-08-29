@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8E2DE2,100:1FA2FF&height=200&section=header&text=GMS%20—%20Get%20My%20Service&fontSize=40&fontColor=ffffff&desc=Flutter%20+%20FastAPI%20+%20PostgreSQL%20Service%20Marketplace&descAlignY=62&descSize=16" alt="GMS banner" />
+<img src="./assets/logo.png" alt="GMS Logo" width="120" />
 
-**B.Tech-built · Dual-role marketplace · Proprietary**
+# GMS — Get My Service
+
+Flutter · FastAPI · PostgreSQL Service Marketplace
 
 ![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
 ![License](https://img.shields.io/badge/License-Proprietary-lightgrey)
@@ -18,25 +20,12 @@ Not open source. See [`LICENSE`](./LICENSE) before viewing, running, or referenc
 
 ## About
 
-```python
-class GMS:
-    def __init__(self):
-        self.name        = "GMS — Get My Service"
-        self.type        = "Dual-role local service marketplace"
-        self.model        = "Book a service OR provide one — same app, switch roles anytime"
-        self.inspired_by = ["Amazon/Flipkart (marketplace)", "Swiggy/Zomato (booking)", "Rapido (live discovery)"]
-        self.stack        = ["Flutter", "FastAPI", "PostgreSQL", "OSRM", "JWT + bcrypt"]
-        self.highlight    = "GPS-verified discovery + real driving directions, not just straight-line distance"
-
-    def run(self):
-        return "Book it. Provide it. One app."
-
-
-gms = GMS()
-print(gms.run())
-```
-
-GMS removes the need for separate customer and provider apps. Every user can browse and book nearby services, or list their own — with GPS-verified discovery, real driving directions, two-step booking verification, and a full audit trail on every transaction.
+- **Name**: GMS — Get My Service
+- **Type**: Dual-role local service marketplace
+- **Model**: Book a service OR provide one — same app, switch roles anytime
+- **Inspired by**: Amazon/Flipkart (marketplace), Swiggy/Zomato (booking), Rapido (live discovery)
+- **Stack**: Flutter, FastAPI, PostgreSQL, OSRM, JWT + bcrypt
+- **Highlight**: GPS-verified discovery + real driving directions, not just straight-line distance
 
 ## Key Features
 
@@ -59,7 +48,7 @@ GMS removes the need for separate customer and provider apps. Every user can bro
 
 ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Dart](https://img.shields.io/badge/-Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
-![SQL](https://img.shields.io/badge/-SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 
 **Mobile & Frontend**
 
@@ -149,23 +138,12 @@ Sign in with phone `9000000001` (Rathish) through `9000000100` (Fazil), or any g
 
 ## Core Architecture
 
-**Auth**
-JWT + bcrypt, phone/email login, phone numbers normalized to a canonical 10-digit form. `POST /api/auth/verify-password` powers live inline validation without side effects.
-
-**Booking Engine**
-11 statuses (`pending` → `awaiting_advance` → `confirmed` → `in_progress` → `completed`, plus reschedule, rejection, cancellation, and expiry paths), 9 actions via `PUT /api/bookings/{id}/action`. Every action writes to `booking_events` for a full per-booking timeline.
-
-**Media**
-Uploaded avatars stored as relative paths (`/static/avatars/x.png`), resolved client-side via `ApiConfig.resolveMediaUrl()` — keeps photos working across dev machines, networks, and future deployments.
-
-**Location & Routing**
-`users.latitude/longitude` is the "Home" location. Reverse geocoding runs through the backend (`GET /api/geo/reverse` → Nominatim). Driving directions come from `GET /api/geo/route`, proxying OSRM.
-
-**Geospatial Search**
-A portable haversine formula computes distance directly on `latitude`/`longitude` DECIMAL columns — no database-specific geospatial functions needed.
-
-**Cross-Screen Refresh**
-A small `RefreshBus` (`ValueNotifier`-based) lets a logo tap or active-tab re-tap reload that screen's data without a full app restart.
+- **Auth**: JWT + bcrypt, phone/email login, phone numbers normalized to a canonical 10-digit form. `POST /api/auth/verify-password` powers live inline validation without side effects.
+- **Booking Engine**: 11 statuses (`pending` → `awaiting_advance` → `confirmed` → `in_progress` → `completed`, plus reschedule, rejection, cancellation, and expiry paths), 9 actions via `PUT /api/bookings/{id}/action`. Every action writes to `booking_events` for a full per-booking timeline.
+- **Media**: Uploaded avatars stored as relative paths (`/static/avatars/x.png`), resolved client-side via `ApiConfig.resolveMediaUrl()` — keeps photos working across dev machines, networks, and future deployments.
+- **Location & Routing**: `users.latitude/longitude` is the "Home" location. Reverse geocoding runs through the backend (`GET /api/geo/reverse` → Nominatim). Driving directions come from `GET /api/geo/route`, proxying OSRM.
+- **Geospatial Search**: A portable haversine formula computes distance directly on `latitude`/`longitude` DECIMAL columns — no database-specific geospatial functions needed.
+- **Cross-Screen Refresh**: A small `RefreshBus` (`ValueNotifier`-based) lets a logo tap or active-tab re-tap reload that screen's data without a full app restart.
 
 ## API Reference
 
@@ -206,14 +184,9 @@ See `docs/CHANGELOG.md` for the complete version history — from the original N
 
 ---
 
-<div align="center">
-
 ## License & Copyright
 
 **© 2026 M K Rathish. All Rights Reserved.**
 
 This is **not** open-source software. No license is granted to use, copy, modify, distribute, or study this code for any purpose — commercial, personal, or educational — without prior written permission from the copyright holder. See the [`LICENSE`](./LICENSE) file for full terms.
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1FA2FF,100:8E2DE2&height=100&section=footer" width="100%"/>
-
-</div>
